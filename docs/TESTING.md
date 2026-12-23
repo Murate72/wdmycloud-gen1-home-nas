@@ -38,6 +38,8 @@ The portable release was checked independently of the reference benchmarks:
 | --- | --- |
 | Python portability, configuration, boot-image validation, SMB ACL and mock NetBird tests | 10 passed |
 | Clean Debian 13 amd64 container | 10 tests passed; JavaScript and shell syntax passed; 12 files staged; generated Samba and nftables configurations validated |
+| PFE patch against the pinned upstream source | git apply --check passed |
+| GitHub Actions, initial private candidate | Verification workflow passed |
 | Physical Gen 1 with Debian 13 armhf | Hardware, mounted SATA ext4 archive and dependency preflight passed; 12 files staged in temporary RAM storage |
 | Physical Gen 1, generated configuration | Samba and nftables syntax checks passed |
 | Physical Gen 1, read-only dashboard backend | Storage overview, SMART status, service status, Samba registry and DLNA index queries passed |
