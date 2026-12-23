@@ -2,7 +2,7 @@
 
 Give the first-generation, single-bay WD My Cloud a second life with Debian 13, a lightweight home-focused Cockpit dashboard, modern SMB, DLNA and optional NetBird remote file access.
 
-This is a community project for the **Gen 1 hardware (WDBCTL…-00, LS1024A / Comcerto 2000, ARMv7, 256 MB RAM)**. Gen 2 and other My Cloud variants are outside the supported scope. It is an extension of the existing Debian port, with a tested-on-hardware deployment design, a portable installer for an already-booted Debian system, configuration generators and recovery tools.
+This is a community project for the **Gen 1 hardware (WDBCTL…-00, LS1024A / Comcerto 2000, ARMv7, 256 MB RAM)**. Gen 2 and other My Cloud variants are outside the supported scope. If you are looking for a WD My Cloud OS 3 replacement or a self-hosted NAS for retired hardware such as the WDBCTL0030HWT-00, this project extends the existing Debian port, with a tested-on-hardware deployment design, a portable installer for an already-booted Debian system, configuration generators and recovery tools.
 
 ## What it provides
 
@@ -12,6 +12,35 @@ This is a community project for the **Gen 1 hardware (WDBCTL…-00, LS1024A / Co
 - Optional file browsing and account administration through standard Cockpit modules.
 - Optional NetBird Cloud access, restricted to SMB. Each device is approved individually and each share retains its Samba ACL and authentication.
 - A UDP checksum-offload fix for the PFE driver, a guarded low-memory NetBird runner, and an offline Barebox boot-environment generator.
+
+## Screenshots
+
+The English Home NAS dashboard is a lightweight Cockpit extension. These screenshots were captured from the actual web interface using synthetic example data.
+
+### Overview
+
+![Home NAS Cockpit dashboard showing storage, SMART health, RAM, service status and Gigabit Ethernet](docs/screenshots/overview.jpg)
+
+### Remote access
+
+![NetBird remote SMB access in Cockpit, with user-to-Samba mapping, share permissions and per-device approval](docs/screenshots/remote-access.jpg)
+
+<details>
+<summary>More screenshots: SMB network shares, DLNA and system administration</summary>
+
+### Shares
+
+![Samba SMB 2 and SMB 3 network shares with guest and authenticated access](docs/screenshots/shares.jpg)
+
+### DLNA media server
+
+![MiniDLNA media server settings, media directories and service controls](docs/screenshots/media.jpg)
+
+### System
+
+![NAS uptime, SATA system device, restart, shutdown and Cockpit administration controls](docs/screenshots/system.jpg)
+
+</details>
 
 ## Installation
 

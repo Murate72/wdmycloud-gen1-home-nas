@@ -44,11 +44,11 @@ The portable release was checked independently of the reference benchmarks:
 | Physical Gen 1, generated configuration | Samba and nftables syntax checks passed |
 | Physical Gen 1, read-only dashboard backend | Storage overview, SMART status, service status, Samba registry and DLNA index queries passed |
 | ARMv7 container on the development host | Blocked by missing ARM emulation; native ARM validation was performed on the reference NAS instead |
-| Browser preview of the English dashboard | The local preview listener could not be reached from the in-app browser. JavaScript syntax and the physical backend checks passed; full interactive UI validation of this release remains pending |
+| Browser preview of the English dashboard | Passed navigation through Overview, Shares, Media, Remote access and System using synthetic data; mock share-access save displayed confirmation; no browser console warnings or errors observed |
 
 The physical package check used a temporary directory in RAM and did not apply configuration, change the live dashboard, modify partitions, or write archive files. The native deployment checklist below is still required on any second device.
 
-For an isolated UI preview on a development computer, run `python3 tests/ui-preview.py` and open `http://127.0.0.1:8765/cockpit/index.html`. It uses synthetic data and no NAS or cloud credentials.
+For an isolated UI preview on a development computer, run `python3 tests/ui-preview.py` and open `http://127.0.0.1:8765/cockpit/index.html`. It uses synthetic data and no NAS or cloud credentials. The screenshots in the README show this interface with example data; live service changes still need target acceptance testing.
 
 
 ## Reproduce the portable package checks
