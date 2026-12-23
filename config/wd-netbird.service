@@ -1,0 +1,15 @@
+[Unit]
+Description=Home NAS NetBird VPN
+Wants=network-online.target
+Requires=nftables.service
+After=network-online.target nftables.service
+ConditionPathExists=/etc/wd-home-nas/netbird-kernel-version
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/wd-netbird-run
+Restart=no
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

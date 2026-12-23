@@ -1,0 +1,24 @@
+name: Verify portable package
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    container: debian:trixie-slim
+    steps:
+      - name: Install test dependencies
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git python3 nodejs samba-common-bin nftables
+      - uses: actions/checkout@v4
+      - name: Unit and syntax checks
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 -m compileall -q src scripts
+          node --check cockpit/app.js
+          sh -n scripts/preflight.sh
+          sh -n scripts/wd-netbird-run.sh
+      - name: Stage a clean deployment and validate Samba configuration
+        run: |
+          python3 scripts/install.py --config config/example.json --stage /tmp/stage
+          python3 scripts/generate-local.py --config config/example.json --output /tmp/generated
+          testparm -s /tmp/generated/smb.conf

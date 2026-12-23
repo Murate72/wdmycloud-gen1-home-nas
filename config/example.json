@@ -1,0 +1,7 @@
+{
+  "lan": "192.168.50.0/24",
+  "interface": "eth0",
+  "data_mount": "/srv/data",
+  "disk": "/dev/disk/by-id/ata-REPLACE_WITH_YOUR_DISK",
+  "netbird": null
+}

@@ -1,0 +1,3 @@
+# Kernel patch
+
+The included PFE UDP checksum-offload patch is a Linux kernel derivative, GPL-2.0-only. The source tree used on the reference device was [symops/MCG1-6.18](https://github.com/symops/MCG1-6.18) at commit `11cc9c25b784afe8a7481ffd220103190fdcac21`. Use its source tree and license notices when distributing a modified kernel. The diagnostic observations in the original patch comment document the driver rationale; the performance report in this repository describes measurements made on the reference NAS itself. Verify patch applicability and boot a test kernel before using it permanently.
